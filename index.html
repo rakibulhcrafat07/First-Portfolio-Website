@@ -93,6 +93,16 @@
   a.card:hover{text-decoration:none}
   .card .go{font-family:var(--mono);font-size:12px;color:var(--accent2);margin-top:14px;display:block}
 
+  /* services */
+  .svc-sub{font-family:var(--mono);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:30px 0 12px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .step{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .step .k{font-family:var(--mono);font-size:11px;color:var(--accent)}
+  .step b{display:block;font-size:14px;margin:4px 0}
+  .step span{font-size:13px;color:var(--muted)}
+  .svc-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .stds{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:18px}
+
   /* certs */
   .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
   .cert{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;gap:14px;align-items:flex-start}
@@ -144,6 +154,7 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
       <li><a href="#certs">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -282,9 +293,60 @@
   </div>
 </section>
 
+<section id="services">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">05.</span><h2>VAPT Services</h2></div>
+    <p class="lead">Vulnerability assessment and penetration testing for web, API and mobile apps, networks, Active Directory, cloud and collaboration platforms. Manual-first testing with proof-of-concept evidence for every finding, scoped to your environment.</p>
+
+    <div class="svc-sub">Application security</div>
+    <div class="grid">
+      <div class="card"><h3><span class="icon">&gt;_</span>Web Application Testing</h3><p>Websites, portals, SaaS platforms and admin panels.</p><div class="tags"><span>OWASP Top 10</span><span>WSTG</span><span>Business logic</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>API Security Testing</h3><p>REST, GraphQL and SOAP APIs behind web and mobile apps.</p><div class="tags"><span>OWASP API Top 10</span><span>JWT / OAuth</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>Mobile Application Testing</h3><p>Android and iOS apps together with their backend services.</p><div class="tags"><span>OWASP MASVS</span><span>MASTG</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>Secure Code Review</h3><p>Manual and automated source code analysis before production.</p><div class="tags"><span>SAST</span><span>SCA</span><span>CWE Top 25</span></div></div>
+    </div>
+
+    <div class="svc-sub">Infrastructure, cloud &amp; people</div>
+    <div class="grid">
+      <div class="card"><h3><span class="icon">&gt;_</span>Internal Network &amp; Endpoints</h3><p>Workstations, servers and network devices; patches, credentials, lateral movement.</p><div class="tags"><span>Authenticated scans</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>External Perimeter</h3><p>Internet-facing IPs, domains, SSL/TLS and exposed services.</p><div class="tags"><span>Attack surface</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>Active Directory</h3><p>Attack paths to Domain Admin, Kerberoasting, GPO and privileged groups.</p><div class="tags"><span>AD attack paths</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>Wireless Security</h3><p>WPA2/WPA3 and enterprise Wi-Fi, guest isolation, rogue access points.</p><div class="tags"><span>Wi-Fi</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>Cloud Security</h3><p>IAM, exposed storage and services, logging and backup across major clouds.</p><div class="tags"><span>Azure</span><span>AWS</span><span>GCP</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>Microsoft 365 &amp; Google Workspace</h3><p>MFA, Conditional Access, sharing, DLP and email security.</p><div class="tags"><span>SPF</span><span>DKIM</span><span>DMARC</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>Firewall &amp; Configuration Review</h3><p>Firewall and router rule sets, server and workstation hardening.</p><div class="tags"><span>CIS Benchmarks</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>Social Engineering</h3><p>Phishing simulation campaigns with click metrics and awareness advice.</p><div class="tags"><span>Phishing</span></div></div>
+    </div>
+
+    <div class="svc-sub">Advanced engagements</div>
+    <div class="grid">
+      <div class="card"><h3><span class="icon">&gt;_</span>Assumed Breach</h3><p>Start from a compromised user and measure how far an attacker gets.</p><div class="tags"><span>Post-exploitation</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>Purple Teaming</h3><p>Run attacks with your SOC to validate SIEM and EDR detections.</p><div class="tags"><span>SIEM</span><span>EDR</span></div></div>
+      <div class="card"><h3><span class="icon">&gt;_</span>Continuous VAPT</h3><p>Recurring scans and periodic retests to keep risk low over time.</p><div class="tags"><span>Retesting</span></div></div>
+    </div>
+
+    <div class="svc-sub">How the engagement works</div>
+    <div class="steps">
+      <div class="step"><div class="k">STEP 1</div><b>Kickoff &amp; Rules of Engagement</b><span>Scope, testing window, contacts and written authorization.</span></div>
+      <div class="step"><div class="k">STEP 2</div><b>Discovery</b><span>Map applications, hosts, cloud assets and user accounts.</span></div>
+      <div class="step"><div class="k">STEP 3</div><b>Vulnerability Assessment</b><span>Automated and authenticated scanning plus configuration review.</span></div>
+      <div class="step"><div class="k">STEP 4</div><b>Penetration Testing</b><span>Safe, manual exploitation to prove real business risk.</span></div>
+      <div class="step"><div class="k">STEP 5</div><b>Reporting &amp; Debrief</b><span>Prioritized findings with clear fixes, walked through live.</span></div>
+      <div class="step"><div class="k">STEP 6</div><b>Re-test</b><span>Verify fixes and issue a re-test report.</span></div>
+    </div>
+
+    <p class="stds">Standards: NIST SP 800-115 · PTES · OWASP WSTG, MASVS &amp; API Top 10 · CIS Benchmarks · MITRE ATT&amp;CK · CVSS</p>
+
+    <div class="svc-cta">
+      <a class="btn primary" href="VAPT_Service_Brochure.pdf" target="_blank" rel="noopener">Download VAPT brochure</a>
+      <a class="btn" href="mailto:rakibulhcrakib2@gmail.com?subject=VAPT%20proposal%20request">Request a proposal</a>
+    </div>
+  </div>
+</section>
+
 <section id="certs">
   <div class="wrap">
-    <div class="sec-h"><span class="num">05.</span><h2>Certifications</h2></div>
+    <div class="sec-h"><span class="num">06.</span><h2>Certifications</h2></div>
     <div class="cgroup">
       <h4>Security Operations &amp; Architecture</h4>
       <div class="certs">
@@ -332,7 +394,7 @@
 
 <section id="research">
   <div class="wrap">
-    <div class="sec-h"><span class="num">06.</span><h2>Research &amp; Education</h2></div>
+    <div class="sec-h"><span class="num">07.</span><h2>Research &amp; Education</h2></div>
     <div class="two">
       <div class="card">
         <h3><span class="icon">§</span>Publications</h3>
@@ -358,7 +420,7 @@
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="sec-h" style="justify-content:center"><span class="num">07.</span><h2>Get in touch</h2></div>
+    <div class="sec-h" style="justify-content:center"><span class="num">08.</span><h2>Get in touch</h2></div>
     <p class="lead">Open to network security, SOC and cloud security opportunities, research collaboration and consulting work.</p>
     <div class="btns">
       <a class="btn primary" href="mailto:rakibulhcrakib2@gmail.com">rakibulhcrakib2@gmail.com</a>
