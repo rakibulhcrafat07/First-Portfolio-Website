@@ -529,11 +529,6 @@
       <a class="btn primary" id="cm-wa" href="https://wa.me/8801977975986" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn" id="cm-mail" href="mailto:rakibulhcrakib2@gmail.com">✉ Email</a>
     </div>
-    <div class="cm-actions" id="cm-mailopts" style="display:none">
-      <span class="req-label" style="margin-left:0">Open email with:</span>
-      <a class="btn" id="cm-mail-app" href="mailto:rakibulhcrakib2@gmail.com">Mail app</a>
-      <a class="btn" id="cm-mail-web" href="https://mail.google.com/mail/?view=cm&amp;to=rakibulhcrakib2@gmail.com" target="_blank" rel="noopener">Gmail in browser</a>
-    </div>
   </div>
 </div>
 
@@ -549,19 +544,10 @@
       var mail = document.getElementById('cm-mail');
       var mt = 'mailto:rakibulhcrakib2@gmail.com?subject=' + encodeURIComponent(s);
       mail.href = mt;
-      document.getElementById('cm-mail-app').href = mt;
-      document.getElementById('cm-mail-web').href = 'https://mail.google.com/mail/?view=cm&to=rakibulhcrakib2@gmail.com&su=' + encodeURIComponent(s);
-      document.getElementById('cm-mailopts').style.display = 'none';
       cm.classList.add('open');
     }
     function close(){ cm.classList.remove('open'); }
     document.getElementById('cm-x').addEventListener('click', close);
-    document.getElementById('cm-mail').addEventListener('click', function(e){
-      if (!desktop) return;
-      e.preventDefault();
-      var o = document.getElementById('cm-mailopts');
-      o.style.display = o.style.display === 'none' ? 'flex' : 'none';
-    });
     cm.addEventListener('click', function(e){ if(e.target === cm) close(); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
     document.querySelectorAll('.cm-copy').forEach(function(b){
