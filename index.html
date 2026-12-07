@@ -50,9 +50,10 @@
   .btn:hover{text-decoration:none;border-color:var(--accent)}
   .btn.primary{background:var(--accent);color:#06140d;border-color:var(--accent)}
   .btn.primary:hover{filter:brightness(1.08)}
-  .photo{position:relative}
-  .photo img{width:100%;max-width:320px;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line);display:block;margin-left:auto}
-  .photo::before{content:'';position:absolute;inset:14px -14px -14px 14px;border:1px solid rgba(61,220,151,.35);border-radius:16px;z-index:-1;max-width:320px;margin-left:auto}
+  .photo{display:flex;justify-content:flex-end}
+  .frame{position:relative;width:100%;max-width:300px}
+  .frame img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.45)}
+  .frame::before{content:'';position:absolute;inset:14px -14px -14px 14px;border:1px solid rgba(61,220,151,.45);border-radius:16px;z-index:0}
 
   /* stats */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}
@@ -118,9 +119,8 @@
     nav ul{display:none}
     .hero .wrap{grid-template-columns:1fr}
     .photo{order:-1}
-    .photo img,.photo::before{margin:0}
-    .photo img{max-width:200px}
-    .photo::before{max-width:200px}
+    .photo{justify-content:flex-start}
+    .frame{max-width:200px}
     .stats{grid-template-columns:repeat(2,1fr)}
     .two{grid-template-columns:1fr}
     header.hero{padding:50px 0}
@@ -159,7 +159,7 @@
         <a class="btn" href="#contact">Contact</a>
       </div>
     </div>
-    <div class="photo"><img src="Resourses/Images/WhatsApp%20Image%202026-11-25%20at%2012.44.19%20AM%20600-600.jpeg" alt="Rakibul Hoque Chowdhury"></div>
+    <div class="photo"><div class="frame"><img src="Resourses/Images/WhatsApp%20Image%202026-11-25%20at%2012.44.19%20AM%20600-600.jpeg" alt="Rakibul Hoque Chowdhury"></div></div>
   </div>
 </header>
 
