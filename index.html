@@ -112,6 +112,17 @@
   .js .panel.active{display:block}
   .panel{padding-top:14px}
 
+  .cm-back{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .cm-back.open{display:flex}
+  .cm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;width:100%;max-width:420px;position:relative}
+  .cm h3{font-size:18px;margin-bottom:4px}
+  .cm .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .cm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+  .cm-row .k{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .cm-row .v{font-family:var(--mono);font-size:14px;color:var(--text)}
+  .cm-copy{font-family:var(--mono);font-size:12px;background:none;border:1px solid var(--line);color:var(--accent2);border-radius:6px;padding:5px 10px;cursor:pointer}
+  .cm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .cm-x{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
   /* certs */
   .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
   .cert{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;gap:14px;align-items:flex-start}
@@ -513,6 +524,53 @@
       document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='p-'+b.dataset.t)});
     });
   });
+</script>
+<div class="cm-back" id="cm" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+  <div class="cm">
+    <button class="cm-x" id="cm-x" aria-label="Close">&times;</button>
+    <h3 id="cm-title">Get in touch</h3>
+    <p class="sub" id="cm-sub">Choose how you'd like to reach me.</p>
+    <div class="cm-row"><div><div class="k">PHONE / SMS</div><div class="v">+880 1977-975986</div></div><button class="cm-copy" data-copy="+8801977975986">Copy</button></div>
+    <div class="cm-row"><div><div class="k">EMAIL</div><div class="v">rakibulhcrakib2@gmail.com</div></div><button class="cm-copy" data-copy="rakibulhcrakib2@gmail.com">Copy</button></div>
+    <div class="cm-actions">
+      <a class="btn primary" id="cm-wa" href="https://wa.me/8801977975986" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" id="cm-gm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rakibulhcrakib2@gmail.com" target="_blank" rel="noopener">Write in Gmail</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var desktop = !window.matchMedia('(pointer: coarse)').matches;
+    var cm = document.getElementById('cm');
+    function open(subject){
+      var s = subject || 'Enquiry from portfolio';
+      document.getElementById('cm-sub').textContent = s;
+      document.getElementById('cm-wa').href = 'https://wa.me/8801977975986?text=' + encodeURIComponent('Hi Rakibul, ' + s + ': ');
+      document.getElementById('cm-gm').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=rakibulhcrakib2@gmail.com&su=' + encodeURIComponent(s);
+      cm.classList.add('open');
+    }
+    function close(){ cm.classList.remove('open'); }
+    document.getElementById('cm-x').addEventListener('click', close);
+    cm.addEventListener('click', function(e){ if(e.target === cm) close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+    document.querySelectorAll('.cm-copy').forEach(function(b){
+      b.addEventListener('click', function(){
+        var v = b.getAttribute('data-copy');
+        (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1500); }).catch(function(){ window.prompt('Copy:', v); });
+      });
+    });
+    if (!desktop) return;
+    document.querySelectorAll('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        var m = a.getAttribute('href').match(/subject=([^&]+)/);
+        var s = m ? decodeURIComponent(m[1]) : '';
+        if (!s) { var b = a.getAttribute('href').match(/body=([^&]+)/); if (b) s = decodeURIComponent(b[1]).replace(/^Hi Rakibul, /,'').replace(/: $/,''); }
+        open(s);
+      });
+    });
+  })();
 </script>
 </body>
 </html>
