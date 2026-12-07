@@ -104,6 +104,11 @@
   .cert h3{font-size:15px;font-weight:600}
   .cert p{font-size:13px;color:var(--muted)}
   .pill{font-family:var(--mono);font-size:11px;color:var(--warn)}
+  .pill.done{color:var(--accent)}
+  .pill.plan{color:var(--muted)}
+  .badge.net{background:rgba(76,195,255,.1);color:var(--accent2);border-color:rgba(76,195,255,.3)}
+  .cgroup{margin-bottom:28px}
+  .cgroup h4{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
 
   /* two col */
   .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -280,13 +285,47 @@
 <section id="certs">
   <div class="wrap">
     <div class="sec-h"><span class="num">05.</span><h2>Certifications</h2></div>
-    <div class="certs">
-      <div class="cert"><div class="badge">SC100</div><div><h3>Microsoft Cybersecurity Architect Expert</h3><p>SC-100</p></div></div>
-      <div class="cert"><div class="badge">SC200</div><div><h3>Microsoft Security Operations Analyst</h3><p>SC-200</p></div></div>
-      <div class="cert"><div class="badge aws">AWS</div><div><h3>AWS Certified Solutions Architect – Associate</h3><p>SAA-C03</p></div></div>
-      <div class="cert"><div class="badge rh">RH</div><div><h3>Red Hat Certified System Administrator</h3><p>RHCSA · <span class="pill">in progress</span></p></div></div>
-      <div class="cert"><div class="badge ec">CEH</div><div><h3>Certified Ethical Hacker</h3><p>EC-Council CEH · <span class="pill">in progress</span></p></div></div>
-      <div class="cert"><div class="badge ine">eJPT</div><div><h3>Junior Penetration Tester</h3><p>INE eJPT · <span class="pill">in progress</span></p></div></div>
+    <div class="cgroup">
+      <h4>Security Operations &amp; Architecture</h4>
+      <div class="certs">
+        <div class="cert"><div class="badge ">SC100</div><div><h3>Microsoft Cybersecurity Architect Expert</h3><p>SC-100 · <span class="pill done">certified</span></p></div></div>
+        <div class="cert"><div class="badge ">SC200</div><div><h3>Microsoft Security Operations Analyst</h3><p>SC-200 · <span class="pill done">certified</span></p></div></div>
+        <div class="cert"><div class="badge ine">BTL1</div><div><h3>Blue Team Level 1</h3><p>Security Blue Team BTL1 · <span class="pill plan">planned</span></p></div></div>
+        <div class="cert"><div class="badge ine">BTL2</div><div><h3>Blue Team Level 2</h3><p>Security Blue Team BTL2 · <span class="pill plan">planned</span></p></div></div>
+      </div>
+    </div>
+    <div class="cgroup">
+      <h4>Offensive Security</h4>
+      <div class="certs">
+        <div class="cert"><div class="badge ec">CEH</div><div><h3>Certified Ethical Hacker</h3><p>EC-Council CEH · <span class="pill prog">in progress</span></p></div></div>
+        <div class="cert"><div class="badge ine">eJPT</div><div><h3>Junior Penetration Tester</h3><p>INE eJPT · <span class="pill prog">in progress</span></p></div></div>
+      </div>
+    </div>
+    <div class="cgroup">
+      <h4>Digital Forensics</h4>
+      <div class="certs">
+        <div class="cert"><div class="badge ec">CHFI</div><div><h3>Computer Hacking Forensic Investigator</h3><p>EC-Council CHFI · <span class="pill plan">planned</span></p></div></div>
+      </div>
+    </div>
+    <div class="cgroup">
+      <h4>Networking</h4>
+      <div class="certs">
+        <div class="cert"><div class="badge net">CCNA</div><div><h3>Cisco Certified Network Associate</h3><p>Cisco CCNA · <span class="pill plan">planned</span></p></div></div>
+        <div class="cert"><div class="badge net">MTCNA</div><div><h3>MikroTik Certified Network Associate</h3><p>MikroTik MTCNA · <span class="pill plan">planned</span></p></div></div>
+      </div>
+    </div>
+    <div class="cgroup">
+      <h4>Cloud</h4>
+      <div class="certs">
+        <div class="cert"><div class="badge aws">AWS</div><div><h3>AWS Certified Solutions Architect – Associate</h3><p>SAA-C03 · <span class="pill done">certified</span></p></div></div>
+        <div class="cert"><div class="badge aws">AWS</div><div><h3>AWS Certified Security – Specialty</h3><p>SCS-C02 · <span class="pill plan">planned</span></p></div></div>
+      </div>
+    </div>
+    <div class="cgroup">
+      <h4>Systems</h4>
+      <div class="certs">
+        <div class="cert"><div class="badge rh">RH</div><div><h3>Red Hat Certified System Administrator</h3><p>RHCSA · <span class="pill prog">in progress</span></p></div></div>
+      </div>
     </div>
   </div>
 </section>
