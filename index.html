@@ -103,6 +103,14 @@
   .svc-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
   .stds{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:18px}
 
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
+  .tab{font-family:var(--mono);font-size:13px;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);cursor:pointer}
+  .tab:hover{color:var(--text)}
+  .tab.active{background:rgba(61,220,151,.1);border-color:var(--accent);color:var(--accent)}
+  .js .panel{display:none}
+  .js .panel.active{display:block}
+  .panel{padding-top:14px}
+
   /* certs */
   .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
   .cert{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;gap:14px;align-items:flex-start}
@@ -295,51 +303,101 @@
 
 <section id="services">
   <div class="wrap">
-    <div class="sec-h"><span class="num">05.</span><h2>VAPT Services</h2></div>
-    <p class="lead">Vulnerability assessment and penetration testing for web, API and mobile apps, networks, Active Directory, cloud and collaboration platforms. Manual-first testing with proof-of-concept evidence for every finding, scoped to your environment.</p>
+    <div class="sec-h"><span class="num">05.</span><h2>Security &amp; VAPT Services</h2></div>
+    <p class="lead">Offensive testing, defensive hardening and SOC support for businesses: from finding vulnerabilities to fixing them and watching for attacks. Every engagement is scoped to your environment.</p>
 
-    <div class="svc-sub">Application security</div>
-    <div class="grid">
-      <div class="card"><h3><span class="icon">&gt;_</span>Web Application Testing</h3><p>Websites, portals, SaaS platforms and admin panels.</p><div class="tags"><span>OWASP Top 10</span><span>WSTG</span><span>Business logic</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>API Security Testing</h3><p>REST, GraphQL and SOAP APIs behind web and mobile apps.</p><div class="tags"><span>OWASP API Top 10</span><span>JWT / OAuth</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>Mobile Application Testing</h3><p>Android and iOS apps together with their backend services.</p><div class="tags"><span>OWASP MASVS</span><span>MASTG</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>Secure Code Review</h3><p>Manual and automated source code analysis before production.</p><div class="tags"><span>SAST</span><span>SCA</span><span>CWE Top 25</span></div></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-t="off" role="tab">Offensive · VAPT</button>
+      <button class="tab" data-t="def" role="tab">Defensive · Hardening</button>
+      <button class="tab" data-t="soc" role="tab">SOC · IR · Forensics</button>
     </div>
 
-    <div class="svc-sub">Infrastructure, cloud &amp; people</div>
-    <div class="grid">
-      <div class="card"><h3><span class="icon">&gt;_</span>Internal Network &amp; Endpoints</h3><p>Workstations, servers and network devices; patches, credentials, lateral movement.</p><div class="tags"><span>Authenticated scans</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>External Perimeter</h3><p>Internet-facing IPs, domains, SSL/TLS and exposed services.</p><div class="tags"><span>Attack surface</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>Active Directory</h3><p>Attack paths to Domain Admin, Kerberoasting, GPO and privileged groups.</p><div class="tags"><span>AD attack paths</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>Wireless Security</h3><p>WPA2/WPA3 and enterprise Wi-Fi, guest isolation, rogue access points.</p><div class="tags"><span>Wi-Fi</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>Cloud Security</h3><p>IAM, exposed storage and services, logging and backup across major clouds.</p><div class="tags"><span>Azure</span><span>AWS</span><span>GCP</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>Microsoft 365 &amp; Google Workspace</h3><p>MFA, Conditional Access, sharing, DLP and email security.</p><div class="tags"><span>SPF</span><span>DKIM</span><span>DMARC</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>Firewall &amp; Configuration Review</h3><p>Firewall and router rule sets, server and workstation hardening.</p><div class="tags"><span>CIS Benchmarks</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>Social Engineering</h3><p>Phishing simulation campaigns with click metrics and awareness advice.</p><div class="tags"><span>Phishing</span></div></div>
+    <div class="panel active" id="p-off">
+      <p class="lead">Vulnerability assessment and penetration testing for web, API and mobile apps, networks, Active Directory, cloud and collaboration platforms. Manual-first testing with proof-of-concept evidence for every finding.</p>
+      <div class="svc-sub">Application security</div>
+      <div class="grid">
+        <div class="card"><h3><span class="icon">&gt;_</span>Web Application Testing</h3><p>Websites, portals, SaaS platforms and admin panels.</p><div class="tags"><span>OWASP Top 10</span><span>WSTG</span><span>Business logic</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>API Security Testing</h3><p>REST, GraphQL and SOAP APIs behind web and mobile apps.</p><div class="tags"><span>OWASP API Top 10</span><span>JWT / OAuth</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Mobile Application Testing</h3><p>Android and iOS apps together with their backend services.</p><div class="tags"><span>OWASP MASVS</span><span>MASTG</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Secure Code Review</h3><p>Manual and automated source code analysis before production.</p><div class="tags"><span>SAST</span><span>SCA</span><span>CWE Top 25</span></div></div>
+      </div>
+
+      <div class="svc-sub">Infrastructure, cloud &amp; people</div>
+      <div class="grid">
+        <div class="card"><h3><span class="icon">&gt;_</span>Internal Network &amp; Endpoints</h3><p>Workstations, servers and network devices; patches, credentials, lateral movement.</p><div class="tags"><span>Authenticated scans</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>External Perimeter</h3><p>Internet-facing IPs, domains, SSL/TLS and exposed services.</p><div class="tags"><span>Attack surface</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Active Directory</h3><p>Attack paths to Domain Admin, Kerberoasting, GPO and privileged groups.</p><div class="tags"><span>AD attack paths</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Wireless Security</h3><p>WPA2/WPA3 and enterprise Wi-Fi, guest isolation, rogue access points.</p><div class="tags"><span>Wi-Fi</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Cloud Security</h3><p>IAM, exposed storage and services, logging and backup across major clouds.</p><div class="tags"><span>Azure</span><span>AWS</span><span>GCP</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Microsoft 365 &amp; Google Workspace</h3><p>MFA, Conditional Access, sharing, DLP and email security.</p><div class="tags"><span>SPF</span><span>DKIM</span><span>DMARC</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Firewall &amp; Configuration Review</h3><p>Firewall and router rule sets, server and workstation hardening.</p><div class="tags"><span>CIS Benchmarks</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Social Engineering</h3><p>Phishing simulation campaigns with click metrics and awareness advice.</p><div class="tags"><span>Phishing</span></div></div>
+      </div>
+
+      <div class="svc-sub">Advanced engagements</div>
+      <div class="grid">
+        <div class="card"><h3><span class="icon">&gt;_</span>Assumed Breach</h3><p>Start from a compromised user and measure how far an attacker gets.</p><div class="tags"><span>Post-exploitation</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Purple Teaming</h3><p>Run attacks with your SOC to validate SIEM and EDR detections.</p><div class="tags"><span>SIEM</span><span>EDR</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Continuous VAPT</h3><p>Recurring scans and periodic retests to keep risk low over time.</p><div class="tags"><span>Retesting</span></div></div>
+      </div>
+
+      <div class="svc-sub">How the engagement works</div>
+      <div class="steps">
+        <div class="step"><div class="k">STEP 1</div><b>Kickoff &amp; Rules of Engagement</b><span>Scope, testing window, contacts and written authorization.</span></div>
+        <div class="step"><div class="k">STEP 2</div><b>Discovery</b><span>Map applications, hosts, cloud assets and user accounts.</span></div>
+        <div class="step"><div class="k">STEP 3</div><b>Vulnerability Assessment</b><span>Automated and authenticated scanning plus configuration review.</span></div>
+        <div class="step"><div class="k">STEP 4</div><b>Penetration Testing</b><span>Safe, manual exploitation to prove real business risk.</span></div>
+        <div class="step"><div class="k">STEP 5</div><b>Reporting &amp; Debrief</b><span>Prioritized findings with clear fixes, walked through live.</span></div>
+        <div class="step"><div class="k">STEP 6</div><b>Re-test</b><span>Verify fixes and issue a re-test report.</span></div>
+      </div>
+
+      <p class="stds">Standards: NIST SP 800-115 · PTES · OWASP WSTG, MASVS &amp; API Top 10 · CIS Benchmarks · MITRE ATT&amp;CK · CVSS</p>
+      <div class="svc-cta">
+        <a class="btn primary" href="VAPT%20Service%20Brochure.pdf" target="_blank" rel="noopener">Download VAPT brochure</a>
+        <a class="btn" href="mailto:rakibulhcrakib2@gmail.com?subject=VAPT%20proposal%20request">Request a proposal</a>
+      </div>
     </div>
 
-    <div class="svc-sub">Advanced engagements</div>
-    <div class="grid">
-      <div class="card"><h3><span class="icon">&gt;_</span>Assumed Breach</h3><p>Start from a compromised user and measure how far an attacker gets.</p><div class="tags"><span>Post-exploitation</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>Purple Teaming</h3><p>Run attacks with your SOC to validate SIEM and EDR detections.</p><div class="tags"><span>SIEM</span><span>EDR</span></div></div>
-      <div class="card"><h3><span class="icon">&gt;_</span>Continuous VAPT</h3><p>Recurring scans and periodic retests to keep risk low over time.</p><div class="tags"><span>Retesting</span></div></div>
+    <div class="panel" id="p-def">
+      <p class="lead">Close the gaps before attackers find them: Microsoft 365, email, network, servers, cloud and compliance, hardened against proven baselines.</p>
+      <div class="svc-sub">Identity, email &amp; network</div>
+      <div class="grid">
+        <div class="card"><h3><span class="icon">&gt;_</span>Microsoft 365 &amp; Entra ID Hardening</h3><p>MFA, Conditional Access, admin roles, Defender for Office 365 and Secure Score.</p><div class="tags"><span>Secure Score</span><span>CIS M365</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Email Security</h3><p>SPF, DKIM, DMARC, anti-phishing and Zimbra / Carbonio mail server hardening.</p><div class="tags"><span>DMARC</span><span>Anti-spam</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Network Security Architecture</h3><p>Firewall clean-up, VLAN segmentation, MikroTik hardening and secure remote access.</p><div class="tags"><span>Segmentation</span><span>VPN</span></div></div>
+      </div>
+      <div class="svc-sub">Systems, cloud &amp; governance</div>
+      <div class="grid">
+        <div class="card"><h3><span class="icon">&gt;_</span>Server &amp; Endpoint Hardening</h3><p>CIS baselines for Windows and Linux, credential hygiene and Defender for Endpoint rollout.</p><div class="tags"><span>CIS Benchmarks</span><span>EDR</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Cloud Security Posture</h3><p>IAM least privilege, security groups, storage exposure and logging in AWS and Azure.</p><div class="tags"><span>AWS</span><span>Azure</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Compliance &amp; Risk</h3><p>ISO 27001 gap assessment, risk register, PCI DSS readiness and security policies.</p><div class="tags"><span>ISO 27001</span><span>PCI DSS</span></div></div>
+      </div>
+      <p class="stds">Frameworks: CIS Benchmarks · ISO/IEC 27001 · NIST CSF · PCI DSS · Microsoft Secure Score</p>
+      <div class="svc-cta">
+        <a class="btn primary" href="Defensive_Security_Brochure.pdf" target="_blank" rel="noopener">Download Defensive brochure</a>
+        <a class="btn" href="mailto:rakibulhcrakib2@gmail.com?subject=Security%20hardening%20proposal%20request">Request a proposal</a>
+      </div>
     </div>
 
-    <div class="svc-sub">How the engagement works</div>
-    <div class="steps">
-      <div class="step"><div class="k">STEP 1</div><b>Kickoff &amp; Rules of Engagement</b><span>Scope, testing window, contacts and written authorization.</span></div>
-      <div class="step"><div class="k">STEP 2</div><b>Discovery</b><span>Map applications, hosts, cloud assets and user accounts.</span></div>
-      <div class="step"><div class="k">STEP 3</div><b>Vulnerability Assessment</b><span>Automated and authenticated scanning plus configuration review.</span></div>
-      <div class="step"><div class="k">STEP 4</div><b>Penetration Testing</b><span>Safe, manual exploitation to prove real business risk.</span></div>
-      <div class="step"><div class="k">STEP 5</div><b>Reporting &amp; Debrief</b><span>Prioritized findings with clear fixes, walked through live.</span></div>
-      <div class="step"><div class="k">STEP 6</div><b>Re-test</b><span>Verify fixes and issue a re-test report.</span></div>
-    </div>
-
-    <p class="stds">Standards: NIST SP 800-115 · PTES · OWASP WSTG, MASVS &amp; API Top 10 · CIS Benchmarks · MITRE ATT&amp;CK · CVSS</p>
-
-    <div class="svc-cta">
-      <a class="btn primary" href="VAPT%20Service%20Brochure.pdf" target="_blank" rel="noopener">Download VAPT brochure</a>
-      <a class="btn" href="mailto:rakibulhcrakib2@gmail.com?subject=VAPT%20proposal%20request">Request a proposal</a>
+    <div class="panel" id="p-soc">
+      <p class="lead">See attacks early and respond with evidence: SIEM deployment, detection engineering, alert triage, incident response and forensic investigation.</p>
+      <div class="svc-sub">Security operations</div>
+      <div class="grid">
+        <div class="card"><h3><span class="icon">&gt;_</span>SIEM Deployment</h3><p>Plan, deploy and onboard firewall, server, Microsoft 365 and cloud logs into a SIEM.</p><div class="tags"><span>Wazuh</span><span>Microsoft Sentinel</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Detection Engineering</h3><p>Custom Wazuh rules and Sentinel KQL, mapped to MITRE ATT&amp;CK and tuned for noise.</p><div class="tags"><span>KQL</span><span>MITRE ATT&amp;CK</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Monitoring &amp; Alert Triage</h3><p>Scheduled alert review, severity rating, escalation playbooks and trend reports.</p><div class="tags"><span>Triage</span><span>Playbooks</span></div></div>
+      </div>
+      <div class="svc-sub">Response &amp; investigation</div>
+      <div class="grid">
+        <div class="card"><h3><span class="icon">&gt;_</span>Incident Response</h3><p>Phishing, account compromise and malware first response: contain, eradicate, recover.</p><div class="tags"><span>NIST 800-61</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Digital Forensics</h3><p>Disk, memory, log and PCAP analysis with hashing and chain of custody.</p><div class="tags"><span>Autopsy</span><span>FTK Imager</span></div></div>
+        <div class="card"><h3><span class="icon">&gt;_</span>Cybercrime &amp; Fraud Investigation</h3><p>Scam tracing, account takeover and email analysis, with evidence packs.</p><div class="tags"><span>OSINT</span><span>Evidence reports</span></div></div>
+      </div>
+      <p class="stds">Frameworks: NIST SP 800-61 · MITRE ATT&amp;CK · ISO/IEC 27037 · NIST SP 800-86</p>
+      <div class="svc-cta">
+        <a class="btn primary" href="SOC_IR_Forensics_Brochure.pdf" target="_blank" rel="noopener">Download SOC &amp; IR brochure</a>
+        <a class="btn" href="mailto:rakibulhcrakib2@gmail.com?subject=SOC%20and%20incident%20response%20enquiry">Request a proposal</a>
+      </div>
     </div>
   </div>
 </section>
@@ -434,5 +492,14 @@
 
 <footer>© 2026 Rakibul Hoque Chowdhury · Dhaka, Bangladesh</footer>
 
+<script>
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b)});
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='p-'+b.dataset.t)});
+    });
+  });
+</script>
 </body>
 </html>
