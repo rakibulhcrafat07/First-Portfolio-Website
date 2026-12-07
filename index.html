@@ -533,7 +533,10 @@
     <div class="cm-row"><div><div class="k">PHONE / SMS</div><div class="v">+880 1977-975986</div></div><button class="cm-copy" data-copy="+8801977975986">Copy</button></div>
     <div class="cm-row"><div><div class="k">EMAIL</div><div class="v">rakibulhcrakib2@gmail.com</div></div><button class="cm-copy" data-copy="rakibulhcrakib2@gmail.com">Copy</button></div>
     <div class="cm-actions">
+      <a class="btn primary mob" id="cm-call" href="tel:+8801977975986">☎ Call</a>
+      <a class="btn mob" id="cm-sms" href="sms:+8801977975986">💬 SMS</a>
       <a class="btn primary" id="cm-wa" href="https://wa.me/8801977975986" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn mob" id="cm-mail" href="mailto:rakibulhcrakib2@gmail.com">✉ Email app</a>
       <a class="btn" id="cm-gm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rakibulhcrakib2@gmail.com" target="_blank" rel="noopener">Write in Gmail</a>
     </div>
   </div>
@@ -548,6 +551,9 @@
       document.getElementById('cm-sub').textContent = s;
       document.getElementById('cm-wa').href = 'https://wa.me/8801977975986?text=' + encodeURIComponent('Hi Rakibul, ' + s + ': ');
       document.getElementById('cm-gm').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=rakibulhcrakib2@gmail.com&su=' + encodeURIComponent(s);
+      document.getElementById('cm-sms').href = 'sms:+8801977975986?&body=' + encodeURIComponent('Hi Rakibul, ' + s + ': ');
+      document.getElementById('cm-mail').href = 'mailto:rakibulhcrakib2@gmail.com?subject=' + encodeURIComponent(s);
+      document.querySelectorAll('#cm .mob').forEach(function(x){ x.style.display = desktop ? 'none' : ''; });
       cm.classList.add('open');
     }
     function close(){ cm.classList.remove('open'); }
@@ -560,8 +566,8 @@
         (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1500); }).catch(function(){ window.prompt('Copy:', v); });
       });
     });
-    if (!desktop) return;
     document.querySelectorAll('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]').forEach(function(a){
+      if (a.closest('#cm')) return;
       a.addEventListener('click', function(e){
         e.preventDefault();
         var m = a.getAttribute('href').match(/subject=([^&]+)/);
