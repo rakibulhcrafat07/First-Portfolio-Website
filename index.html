@@ -527,7 +527,7 @@
       <a class="btn primary" id="cm-call" href="tel:+8801977975986">☎ Call</a>
       <a class="btn" id="cm-sms" href="sms:+8801977975986">💬 SMS</a>
       <a class="btn primary" id="cm-wa" href="https://wa.me/8801977975986" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn" id="cm-mail" href="mailto:rakibulhcrakib2@gmail.com">✉ Email</a>
+      <a class="btn" id="cm-mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rakibulhcrakib2@gmail.com" target="_blank" rel="noopener">✉ Email</a>
     </div>
   </div>
 </div>
@@ -542,8 +542,7 @@
       document.getElementById('cm-wa').href = 'https://wa.me/8801977975986?text=' + encodeURIComponent('Hi Rakibul, ' + s + ': ');
       document.getElementById('cm-sms').href = 'sms:+8801977975986?&body=' + encodeURIComponent('Hi Rakibul, ' + s + ': ');
       var mail = document.getElementById('cm-mail');
-      if (desktop) { mail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=rakibulhcrakib2@gmail.com&su=' + encodeURIComponent(s); mail.target = '_blank'; mail.rel = 'noopener'; }
-      else { mail.href = 'mailto:rakibulhcrakib2@gmail.com?subject=' + encodeURIComponent(s); mail.removeAttribute('target'); }
+      mail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=rakibulhcrakib2@gmail.com&su=' + encodeURIComponent(s);
       cm.classList.add('open');
     }
     function close(){ cm.classList.remove('open'); }
