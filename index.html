@@ -275,6 +275,10 @@
   .sec-h .case{font-family:var(--mono);font-size:11px;color:var(--warn);border:1px solid rgba(255,180,84,.35);border-radius:4px;padding:2px 7px;margin-left:auto;order:3;white-space:nowrap}
   .sec-h::after{order:2}
   @media (max-width:820px){.fp{display:none}.sec-h .case{display:none}}
+  .contact .sec-h{justify-content:center;flex-wrap:wrap}
+  .contact .sec-h::after{display:none}
+  .contact .sec-h .case{display:none}
+  .contact .lead{text-align:center}
 
   /* reveal */
   .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -660,7 +664,7 @@
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="sec-h" style="justify-content:center"><span class="num">08.</span><h2>Get in touch</h2></div>
+    <div class="sec-h" style="justify-content:center"><span class="num">08.</span><h2>Get in Touch</h2></div>
     <p class="lead">Open to research collaboration and consulting work.</p>
     <div class="btns">
       <a class="btn primary" href="mailto:rakibulhcrakib2@gmail.com">rakibulhcrakib2@gmail.com</a>
@@ -686,7 +690,7 @@
 <div class="cm-back" id="cm" role="dialog" aria-modal="true" aria-labelledby="cm-title">
   <div class="cm">
     <button class="cm-x" id="cm-x" aria-label="Close">&times;</button>
-    <h3 id="cm-title">Get in touch</h3>
+    <h3 id="cm-title">Get in Touch</h3>
     <p class="sub" id="cm-sub">Choose how you'd like to reach me.</p>
     <div class="cm-row"><div><div class="k">PHONE / SMS</div><div class="v">+880 1977-975986</div></div><button class="cm-copy" data-copy="+8801977975986">Copy</button></div>
     <div class="cm-row"><div><div class="k">EMAIL</div><div class="v">rakibulhcrakib2@gmail.com</div></div><button class="cm-copy" data-copy="rakibulhcrakib2@gmail.com">Copy</button></div>
@@ -753,7 +757,7 @@
     var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
     bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
     nav.classList.toggle('scrolled',h.scrollTop>20);
-    var cur=-1; secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<140) cur=i; });
+    var cur=-1; secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<140) cur=i; }); if(h.scrollTop>=max-4) cur=secs.length-1;
     links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
   }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
@@ -810,7 +814,7 @@
 
   /* scramble section headings on reveal */
   if(!reduce && 'IntersectionObserver' in window){
-    var glyphs='01<>/{}[]#$%&*+=?!ABCDEFabcdef';
+    var glyphs='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
     var so=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting) return; so.unobserve(e.target);
       var h=e.target, fin=h.textContent, len=fin.length, f=0, total=len*2+14;
