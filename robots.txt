@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rakibulhcrafat07.github.io/First-Portfolio-Website/sitemap.xml
