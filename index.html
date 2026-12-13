@@ -286,6 +286,30 @@
     .sec-h h2{background:linear-gradient(180deg,#fff,#9fb0c2);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
     .stat .n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-size:30px;text-shadow:none}
   }
+
+  /* ===== client reviews marquee ===== */
+  .rv-marquee{position:relative;overflow:hidden;padding:10px 0 6px;margin-top:8px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .rv-track{display:flex;gap:18px;width:max-content;animation:rvscroll var(--rvdur,70s) linear infinite}
+  .rv-marquee:hover .rv-track,.rv-marquee:focus-within .rv-track,.rv-marquee.hold .rv-track{animation-play-state:paused}
+  @keyframes rvscroll{to{transform:translateX(calc(-50% - 9px))}}
+  .rv-card{flex:0 0 360px;display:flex;flex-direction:column;gap:12px;padding:20px 22px;border-radius:14px;border:1px solid var(--line);
+    background:linear-gradient(160deg,rgba(28,38,50,.85),rgba(16,22,29,.9));transition:transform .25s,border-color .25s,box-shadow .25s}
+  .rv-card:hover{transform:translateY(-4px);border-color:rgba(61,220,151,.45);box-shadow:0 18px 40px -24px var(--glow)}
+  .rv-top{display:flex;align-items:center;gap:12px}
+  .rv-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#04110b;background:var(--grad);flex:none}
+  .rv-who{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+  .rv-who b{font-family:var(--mono);font-size:13px;color:var(--text)}
+  .rv-who small{font-size:12px;color:var(--muted)}
+  .rv-src{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:#1dbf73;border:1px solid rgba(29,191,115,.4);background:rgba(29,191,115,.08);padding:3px 8px;border-radius:999px}
+  .rv-stars{color:#ffb454;letter-spacing:2px;font-size:15px}
+  .rv-stars span{color:var(--muted);font-family:var(--mono);font-size:12px;margin-left:8px;letter-spacing:0}
+  .rv-txt{font-size:14.5px;line-height:1.6;color:#c9d4df;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+  .rv-txt::before{content:'“';color:var(--accent);font-size:22px;line-height:0;margin-right:3px;vertical-align:-6px}
+  .rv-meta{display:flex;flex-wrap:wrap;gap:6px}
+  .rv-meta span{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--bg2)}
+  @media (max-width:820px){.rv-card{flex-basis:290px;padding:18px}.rv-txt{font-size:14px}}
+  @media (prefers-reduced-motion:reduce){.rv-marquee{overflow-x:auto}.rv-track{animation:none}}
   /* ===== mobile optimisation ===== */
   .photo-box{width:100%;max-width:300px;position:relative}
   .photo-box .frame{max-width:none}
@@ -349,7 +373,7 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#certs">Certifications</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -682,9 +706,29 @@
   </div>
 </section>
 
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">08.</span><h2>Client Reviews</h2></div>
+    <p class="lead">Verified 5★ reviews from clients across 9 engagements on Fiverr. <a href="https://www.fiverr.com/rafat07" target="_blank" rel="noopener">See all on Fiverr ↗</a></p>
+  </div>
+  <div class="rv-marquee" tabindex="0" aria-label="Client reviews, scrolling">
+    <div class="rv-track">
+        <article class="rv-card"><div class="rv-top"><span class="rv-av">H</span><div class="rv-who"><b>h***1</b><small>🇮🇳 India</small></div><span class="rv-src">Fiverr</span></div><div class="rv-stars" aria-label="5 out of 5 stars">★★★★★<span>5.0</span></div><p class="rv-txt">I had a great experience working with this freelancer. The work was completed professionally, with excellent attention to detail and a strong understanding of my requirements. The final result was bug-free and met my expectations. Communication was proactive, clear, and consistent throughout the project, and the freelancer was quick to address any questions or concerns. Their professionalism, technical expertise, and dedication to delivering quality work truly stood out. I highly recommend them and would gladly work with them again!</p><div class="rv-meta"><span>Technical Support</span><span>$50–$100</span><span>1 day</span></div></article>
+        <article class="rv-card"><div class="rv-top"><span class="rv-av">O</span><div class="rv-who"><b>o***1</b><small>🇸🇦 Saudi Arabia</small></div><span class="rv-src">Fiverr</span></div><div class="rv-stars" aria-label="5 out of 5 stars">★★★★★<span>5.0</span></div><p class="rv-txt">He&#x27;s really excellent and very dedicated, always focused on the process. He consistently exceeds my expectations. I&#x27;d definitely recommend him for any cybersecurity work.</p><div class="rv-meta"><span>Technical Support</span><span>$200–$400</span><span>4 days</span></div></article>
+        <article class="rv-card"><div class="rv-top"><span class="rv-av">O</span><div class="rv-who"><b>o***o</b><small>🇸🇬 Singapore</small></div><span class="rv-src">Fiverr</span></div><div class="rv-stars" aria-label="5 out of 5 stars">★★★★★<span>5.0</span></div><p class="rv-txt">Rakibul Hoque did an outstanding job in the Forensic Investigation engaged, with his remarkable ATTENTION to details and a truly PROFESSIONAL approach that exceeded my expectations. 😊 His proactive communication and readiness to cooperate made working with him an absolute breeze, always keeping me informed and delivering ahead of schedule. Highly RECOMMENDED for anyone needing a skillful, polite, and responsive freelancer!</p><div class="rv-meta"><span>Forensic Investigation</span><span>$100–$200</span><span>7 days</span></div></article>
+        <article class="rv-card"><div class="rv-top"><span class="rv-av">N</span><div class="rv-who"><b>n***1</b><small>🇬🇧 United Kingdom</small></div><span class="rv-src">Fiverr</span></div><div class="rv-stars" aria-label="5 out of 5 stars">★★★★★<span>5.0</span></div><p class="rv-txt">Thank you for the work you delivered. The execution clearly shows strong effort and solid understanding, and the overall output is clean, structured, and well-organized from start to finish. The flow of steps, logical structure, and quality of documentation reflect a high level of professionalism rather than a rushed or superficial effort. There are no obvious methodological issues, and everything is presented in a way that is easy to follow and review. Honestly, it&#x27;s excellent work and truly deserves recognition. I appreciate the quality and the level of execution you put into this.</p><div class="rv-meta"><span>Technical Support</span><span>$200–$400</span><span>8 days</span></div></article>
+        <article class="rv-card"><div class="rv-top"><span class="rv-av">M</span><div class="rv-who"><b>m***i</b><small>🇬🇧 United Kingdom</small></div><span class="rv-src">Fiverr</span></div><div class="rv-stars" aria-label="5 out of 5 stars">★★★★★<span>5.0</span></div><p class="rv-txt">Amazing guy only guy I use</p><div class="rv-meta"><span>Technical Support</span><span>$200–$400</span><span>10 days</span></div></article>
+        <article class="rv-card"><div class="rv-top"><span class="rv-av">F</span><div class="rv-who"><b>f***1</b><small>🇮🇩 Indonesia</small></div><span class="rv-src">Fiverr</span></div><div class="rv-stars" aria-label="5 out of 5 stars">★★★★★<span>5.0</span></div><p class="rv-txt">He is very good and understanding of my request, went above and beyond and offer me much simpler solution for my request. Will definitely work with him again.</p><div class="rv-meta"><span>Technical Support</span><span>$100–$200</span><span>4 days</span></div></article>
+        <article class="rv-card"><div class="rv-top"><span class="rv-av">P</span><div class="rv-who"><b>p***1</b><small>🇶🇦 Qatar</small></div><span class="rv-src">Fiverr</span></div><div class="rv-stars" aria-label="5 out of 5 stars">★★★★★<span>5.0</span></div><p class="rv-txt">He did it before the deadline</p><div class="rv-meta"><span>Technical Support</span><span>$400–$600</span><span>2 days</span></div></article>
+        <article class="rv-card"><div class="rv-top"><span class="rv-av">S</span><div class="rv-who"><b>s***s</b><small>🇨🇦 Canada</small></div><span class="rv-src">Fiverr</span></div><div class="rv-stars" aria-label="5 out of 5 stars">★★★★★<span>5.0</span></div><p class="rv-txt">Very happy with his work. I will be working with him again in the future!</p><div class="rv-meta"><span>Technical Support</span><span>$100–$200</span><span>6 days</span></div></article>
+        <article class="rv-card"><div class="rv-top"><span class="rv-av">J</span><div class="rv-who"><b>j***o</b><small>🇳🇿 New Zealand</small></div><span class="rv-src">Fiverr</span></div><div class="rv-stars" aria-label="5 out of 5 stars">★★★★★<span>5.0</span></div><p class="rv-txt">I wanted to take a moment to tell you how much I appreciate your work on Project. The way you handled perfectly was incredibly professional, and the final outcome was excellent. I know the rest of the customer feels the same way, and we&#x27;re really grateful to work with you . Keep up the amazing work. All the best,</p><div class="rv-meta"><span>Informative &amp; Educational Articles</span><span>$50</span><span>4 days</span></div></article>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="sec-h" style="justify-content:center"><span class="num">08.</span><h2>Get in Touch</h2></div>
+    <div class="sec-h" style="justify-content:center"><span class="num">09.</span><h2>Get in Touch</h2></div>
     <p class="lead">Open to research collaboration and consulting work.</p>
     <div class="btns">
       <a class="btn primary" href="mailto:rakibulhcrakib2@gmail.com">rakibulhcrakib2@gmail.com</a>
@@ -852,6 +896,16 @@
     document.querySelectorAll('.sec-h h2').forEach(function(h){so.observe(h);});
   }
 
+  /* reviews marquee: seamless loop + tap-to-hold */
+  (function(){
+    var mq=document.querySelector('.rv-marquee'); if(!mq) return;
+    var tr=mq.querySelector('.rv-track'), items=[].slice.call(tr.children);
+    items.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');tr.appendChild(c);});
+    mq.style.setProperty('--rvdur',(items.length*8)+'s');
+    mq.addEventListener('touchstart',function(){mq.classList.add('hold');},{passive:true});
+    mq.addEventListener('touchend',function(){setTimeout(function(){mq.classList.remove('hold');},1500);},{passive:true});
+  })();
+
   /* hacker-style binary burst on click */
   if(!reduce){
     var G='01', HX='0123456789ABCDEF';
@@ -860,28 +914,28 @@
       var x=e.clientX, y=e.clientY;
       /* scanner ring */
       var ring=document.createElement('i');
-      ring.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;width:10px;height:10px;margin:-5px 0 0 -5px;border:1px solid #3ddc97;border-radius:50%;z-index:9999;pointer-events:none;box-shadow:0 0 12px #3ddc97,inset 0 0 8px rgba(61,220,151,.5)';
+      ring.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;width:8px;height:8px;margin:-4px 0 0 -4px;border:1px solid rgba(61,220,151,.7);border-radius:50%;z-index:9999;pointer-events:none;box-shadow:0 0 6px rgba(61,220,151,.5)';
       document.body.appendChild(ring);
-      ring.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(9)',opacity:0}],{duration:650,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=function(){ring.remove();};
+      ring.animate([{transform:'scale(1)',opacity:.6},{transform:'scale(6)',opacity:0}],{duration:550,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=function(){ring.remove();};
       /* hex address tag */
       var tag=document.createElement('span');
       tag.textContent='0x'+Array.from({length:4},function(){return HX[(Math.random()*16)|0];}).join('');
-      tag.style.cssText='position:fixed;left:'+(x+12)+'px;top:'+(y-22)+'px;z-index:9999;pointer-events:none;font:600 11px JetBrains Mono,monospace;color:#4cc3ff;text-shadow:0 0 6px #4cc3ff;letter-spacing:.05em';
+      tag.style.cssText='position:fixed;left:'+(x+12)+'px;top:'+(y-22)+'px;z-index:9999;pointer-events:none;font:500 10px JetBrains Mono,monospace;color:rgba(76,195,255,.75);letter-spacing:.05em';
       document.body.appendChild(tag);
       tag.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none',offset:.15},{opacity:1,offset:.7},{opacity:0,transform:'translateY(-8px)'}],{duration:900}).onfinish=function(){tag.remove();};
       /* data rain: flickering 0/1 columns falling from the click */
-      var cols=9;
+      var cols=6;
       for(var c=0;c<cols;c++){
         (function(c){
-          var len=3+((Math.random()*4)|0), dx=(c-(cols-1)/2)*11+(Math.random()-.5)*6;
+          var len=2+((Math.random()*3)|0), dx=(c-(cols-1)/2)*10+(Math.random()-.5)*6;
           for(var k=0;k<len;k++){
             var g=document.createElement('span'), head=(k===len-1);
             g.textContent=G[(Math.random()*2)|0];
-            g.style.cssText='position:fixed;left:'+(x+dx)+'px;top:'+(y+k*13-len*6)+'px;z-index:9999;pointer-events:none;font:700 12px JetBrains Mono,monospace;transform:translateX(-50%);'+
-              (head?'color:#eafff5;text-shadow:0 0 8px #3ddc97,0 0 2px #fff':'color:#3ddc97;opacity:'+(0.35+0.65*k/len)+';text-shadow:0 0 6px rgba(61,220,151,.8)');
+            g.style.cssText='position:fixed;left:'+(x+dx)+'px;top:'+(y+k*13-len*6)+'px;z-index:9999;pointer-events:none;font:600 11px JetBrains Mono,monospace;transform:translateX(-50%);'+
+              (head?'color:#d9fff0;text-shadow:0 0 5px rgba(61,220,151,.7)':'color:#3ddc97;opacity:'+(0.25+0.5*k/len)+';text-shadow:0 0 3px rgba(61,220,151,.4)');
             document.body.appendChild(g);
             var flick=setInterval((function(el){return function(){el.textContent=G[(Math.random()*2)|0];};})(g),55);
-            var fall=40+Math.random()*60, dur=650+Math.random()*450, delay=c*18+Math.random()*60;
+            var fall=30+Math.random()*40, dur=550+Math.random()*350, delay=c*18+Math.random()*60;
             var an=g.animate([{transform:'translate(-50%,-6px)',opacity:0},{transform:'translate(-50%,0)',opacity:1,offset:.12},{transform:'translate(-50%,'+fall+'px)',opacity:0}],{duration:dur,delay:delay,easing:'cubic-bezier(.3,.1,.6,1)',fill:'both'});
             an.onfinish=(function(el,f){return function(){clearInterval(f);el.remove();};})(g,flick);
           }
