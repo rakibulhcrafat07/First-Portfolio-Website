@@ -301,13 +301,13 @@
   .focus{display:flex;flex-direction:column;gap:12px;margin-top:22px}
   .fx{position:relative;display:flex;gap:14px;align-items:flex-start;padding:14px 16px 14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--glass);overflow:hidden}
   .fx::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
-  .fx.t1::before{background:var(--grad)} .fx.t2::before{background:var(--accent2);opacity:.7} .fx.t3::before{background:var(--muted);opacity:.5}
+  .fx::before{background:var(--grad)}
   .fx h4{font-size:15px;margin-bottom:8px;color:var(--text)}
   .fx .lvl{flex:none;width:86px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 0;border-radius:6px;text-align:center;margin-top:1px}
-  .fx.t1 .lvl{color:#04110b;background:var(--accent)} .fx.t2 .lvl{color:var(--accent2);border:1px solid rgba(76,195,255,.4)} .fx.t3 .lvl{color:var(--muted);border:1px solid var(--line)}
+  .fx .lvl{color:var(--accent);border:1px solid rgba(61,220,151,.4);background:rgba(61,220,151,.06)}
   .fx-tags{display:flex;flex-wrap:wrap;gap:6px}
   .fx-tags span{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:5px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
-  .fx.t1 .fx-tags span{color:var(--accent);border-color:rgba(61,220,151,.3)}
+  .fx-tags span{color:#a8c7b9}
   .fx:hover{border-color:rgba(61,220,151,.35)}
   .term{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(8,12,16,.85);box-shadow:0 24px 50px -30px rgba(0,0,0,.8),0 0 0 1px rgba(61,220,151,.06);position:sticky;top:90px}
   .term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--line)}
@@ -451,13 +451,14 @@
     <div class="sec-h"><span class="num">01.</span><h2>About</h2></div>
     <div class="about-grid">
       <div class="about-text">
-        <p class="lead">I am a <b>Network &amp; Security Engineer</b> based in Dhaka, Bangladesh, specialising in <b>blue team operations</b> — security monitoring, SIEM, incident response and digital forensics. Since 2023 I have delivered these services to international clients as an independent cybersecurity consultant.</p>
-        <p class="lead">At <b>Bangladesh Online Ltd.</b> (Beximco IT Division), I manage production ISP infrastructure, with responsibility for enterprise email and Microsoft 365 security, proactive network monitoring, fiber/GPON operations and MikroTik routing.</p>
+        <p class="lead">I am a <b>Network &amp; Security Engineer</b> based in Dhaka, Bangladesh, working at the intersection of carrier-grade networking and cyber defence.</p>
+        <p class="lead">At <b>Bangladesh Online Ltd.</b> (Beximco IT Division), I manage production ISP infrastructure — MikroTik routing, client link commissioning, fiber/GPON operations and proactive network monitoring — and oversee the security of enterprise email and Microsoft 365 environments.</p>
+        <p class="lead">In parallel, I provide independent cybersecurity consulting to international clients, covering security monitoring, SIEM, incident response, vulnerability assessment and digital forensics.</p>
         <p class="lead">I hold a BSc in Computer Science &amp; Engineering and have co-authored peer-reviewed research on AI-driven security and natural language processing.</p>
         <div class="focus">
-          <div class="fx t1"><span class="lvl">primary</span><div><h4>Security Operations &amp; DFIR</h4><div class="fx-tags"><span>SOC</span><span>SIEM</span><span>Incident Response</span><span>Digital Forensics</span><span>VAPT</span></div></div></div>
-          <div class="fx t2"><span class="lvl">secondary</span><div><h4>Cloud, Identity &amp; Systems</h4><div class="fx-tags"><span>AWS</span><span>Microsoft 365</span><span>Entra ID</span><span>Linux</span><span>Mail servers</span></div></div></div>
-          <div class="fx t3"><span class="lvl">supporting</span><div><h4>ISP Network Operations</h4><div class="fx-tags"><span>MikroTik</span><span>GPON / Fiber</span><span>Monitoring</span><span>BGP</span></div></div></div>
+          <div class="fx"><span class="lvl">network</span><div><h4>Network Engineering &amp; Operations</h4><div class="fx-tags"><span>MikroTik</span><span>GPON / Fiber</span><span>Monitoring</span><span>VoIP / SIP</span><span>BGP</span></div></div></div>
+          <div class="fx"><span class="lvl">security</span><div><h4>Security Operations &amp; DFIR</h4><div class="fx-tags"><span>SOC</span><span>SIEM</span><span>Incident Response</span><span>Digital Forensics</span><span>VAPT</span></div></div></div>
+          <div class="fx"><span class="lvl">cloud</span><div><h4>Cloud, Identity &amp; Systems</h4><div class="fx-tags"><span>AWS</span><span>Microsoft 365</span><span>Entra ID</span><span>Linux</span><span>Mail servers</span></div></div></div>
         </div>
       </div>
       <aside class="term" aria-label="Quick facts">
